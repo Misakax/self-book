@@ -1,64 +1,39 @@
-import Image from "next/image";
+﻿import Link from "next/link";
+import { sectionCards } from "@/lib/content";
+import { SectionCard } from "@/components/SectionCard";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="mx-auto w-full max-w-6xl px-6 py-14 sm:px-10">
+      <header className="mb-12 space-y-5">
+        <p className="inline-flex rounded-full bg-[var(--primary-soft)] px-4 py-1 text-xs uppercase tracking-[0.2em] text-[var(--primary)]">
+          Personal Domain Blog
+        </p>
+        <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl" style={{ fontFamily: "var(--font-title)" }}>
+          我的个人博客空间
+        </h1>
+        <p className="max-w-2xl text-base leading-8 text-[var(--ink-soft)]">
+          这里是我的长期创作基地。包含随笔、照片、日记与技能文章，支持 Markdown 持续发布，并可接入 Cloudflare R2 存储更多图片与附件。
+        </p>
+        <nav className="flex flex-wrap gap-3 text-sm">
+          {sectionCards.map((item) => (
+            <Link key={item.key} href={item.href} className="rounded-full border border-[var(--primary)] px-4 py-2 text-[var(--primary)]">
+              {item.name}
+            </Link>
+          ))}
+          <Link href="/tools/upload" className="rounded-full bg-[var(--primary)] px-4 py-2 text-white">
+            上传工具
+          </Link>
+          <Link href="/tools/compose" className="rounded-full border border-[var(--primary)] px-4 py-2 text-[var(--primary)]">
+            写作助手
+          </Link>
+        </nav>
+      </header>
+
+      <main className="grid gap-6 md:grid-cols-2">
+        {sectionCards.map((card) => (
+          <SectionCard key={card.key} card={card} />
+        ))}
       </main>
     </div>
   );

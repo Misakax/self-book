@@ -1,0 +1,9 @@
+﻿# Worker redirect (optional)
+# This lets your existing workers.dev hostname forward traffic to your blog URL.
+name = "selfbook-redirect"
+main = "workers/redirect-to-blog.ts"
+compatibility_date = "2026-05-30"
+
+[vars]
+BLOG_URL = ""
+BLOG_NAME = "我的个人博客"

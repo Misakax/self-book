@@ -4,14 +4,36 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "new:post": "node scripts/new-post.mjs",
+    "r2:upload": "node scripts/upload-r2.mjs",
+    "predeploy:check": "node scripts/predeploy-check.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "audit:objective": "node scripts/audit-objective.mjs",
+    "acceptance:check": "node scripts/acceptance-check.mjs",
+    "cf:pages:create": "node scripts/cloudflare-pages-helper.mjs create-project",
+    "cf:pages:sync-env": "node scripts/cloudflare-pages-helper.mjs sync-env",
+    "cf:pages:check": "node scripts/cloudflare-pages-helper.mjs check-project",
+    "check:live": "node scripts/check-live.mjs",
+    "release:ready": "node scripts/release-ready.mjs",
+    "env:init": "node scripts/env-init.mjs",
+    "deploy:wizard": "node scripts/deploy-wizard.mjs",
+    "worker:deploy:redirect": "wrangler deploy -c wrangler.redirect.toml",
+    "worker:tail:redirect": "wrangler tail -c wrangler.redirect.toml",
+    "worker:set-blog": "node scripts/set-worker-blog-url.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1056.0",
+    "gray-matter": "^4.0.3",
+    "mime-types": "^3.0.2",
     "next": "16.2.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "remark": "^15.0.1",
+    "remark-html": "^16.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -21,6 +43,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.95.0"
   }
 }
