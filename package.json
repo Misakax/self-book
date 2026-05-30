@@ -23,7 +23,8 @@
     "deploy:wizard": "node scripts/deploy-wizard.mjs",
     "worker:deploy:redirect": "wrangler deploy -c wrangler.redirect.toml",
     "worker:tail:redirect": "wrangler tail -c wrangler.redirect.toml",
-    "worker:set-blog": "node scripts/set-worker-blog-url.mjs"
+    "worker:set-blog": "node scripts/set-worker-blog-url.mjs",
+    "build:cf": "npm run build && node scripts/cleanup-next-cache.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1056.0",
