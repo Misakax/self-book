@@ -2,7 +2,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EntryCard } from "@/components/EntryCard";
-import { getSectionEntries, isBlogSection, sectionCards } from "@/lib/content";
+import { getSectionEntries, getSectionParams, isBlogSection, sectionCards } from "@/lib/content";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getSectionParams();
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
   const { section } = await params;
@@ -52,4 +58,3 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
     </div>
   );
 }
-

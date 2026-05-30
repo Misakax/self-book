@@ -129,7 +129,23 @@ export async function getEntry(section: BlogSection, slug: string): Promise<Blog
   return entry;
 }
 
+export function getSectionParams(): Array<{ section: BlogSection }> {
+  return sectionCards.map((item) => ({ section: item.key }));
+}
+
+export async function getEntryParams(): Promise<Array<{ section: BlogSection; slug: string }>> {
+  const pairs: Array<{ section: BlogSection; slug: string }> = [];
+
+  for (const card of sectionCards) {
+    const entries = await getSectionEntries(card.key);
+    for (const entry of entries) {
+      pairs.push({ section: card.key, slug: entry.slug });
+    }
+  }
+
+  return pairs;
+}
+
 export function isBlogSection(value: string): value is BlogSection {
   return sections.has(value as BlogSection);
 }
-

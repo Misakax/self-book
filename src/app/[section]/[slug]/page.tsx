@@ -2,7 +2,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getEntry, isBlogSection, sectionCards } from "@/lib/content";
+import { getEntry, getEntryParams, isBlogSection, sectionCards } from "@/lib/content";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return getEntryParams();
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ section: string; slug: string }> }): Promise<Metadata> {
   const { section, slug } = await params;
