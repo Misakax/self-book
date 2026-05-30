@@ -142,3 +142,4 @@ npm run worker:deploy:redirect
 ext build --webpack，用于规避 Turbopack 在部分 Windows 设备上的文件锁 EPERM 问题。\n
 \n\n## 一键上线（Windows）\n\n`powershell\npowershell -ExecutionPolicy Bypass -File D:\Desk\selfbook\scripts\go-live.ps1 -BlogUrl https://<your-project>.pages.dev\n`\n\n这个脚本会自动执行：env:init -> cceptance:check -> worker:set-blog -> worker:deploy:redirect -> check:live。\n
 \n\n## Cloudflare 构建命令\n\n在 Cloudflare Pages 里把 Build command 改成：\n\n`ash\nnpm run build:cf\n`\n\n这个命令会在构建后自动清理 .next-build/cache，避免 25 MiB 单文件限制导致部署失败。\n
+
